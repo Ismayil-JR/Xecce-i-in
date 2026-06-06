@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Məni Bağışla... 🌸</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .flower-icon {
+            font-size: 50px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #ff477e;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff7096;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #a3b18a;
+            color: white;
+            position: absolute;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Ürək yağışı effekti */
+        .heart {
+            position: absolute;
+            color: #ff477e;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="flower-icon">🌸✨🌸</div>
+        <h1 id="title">Məni affet... 🥺</h1>
+        <p id="message">
+            Gözəlim, bilirəm istəmədən də olsa səni incitdim. Sən mənə küsəndə bütün dünyanın dadı qaçır. O şirin gülüşünü məndən məhrum etmə. Məni bağışlayarsan? ❤️
+        </p>
+        <div class="buttons">
+            <button id="yesBtn" onclick="forgive()">Bəli 😊</button>
+            <button id="noBtn" onmouseover="flyAway()">Xeyr 😢</button>
+        </div>
+    </div>
+
+    <script>
+        // Xeyr düyməsinin qaçma funksiyası
+        function flyAway() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.container');
+            
+            // Ekranın ölçülərinə uyğun təsadüfi yerlər seçir
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+            
+            // Düyməni container-dən çıxarıb bütün ekranda hərəkət etdirir
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Bəli düyməsi basılanda işə düşən təbrik
+        function forgive() {
+            document.getElementById('title').innerText = "Yassss! 🎉❤️";
+            document.getElementById('message').innerText = "Dünyanın ən xoşbəxt insanı etdin məni! Səni çox sevirəm, yaxşı ki varsan! 🌹🥰";
+            
+            // Düymələri gizlət
+            document.getElementById('yesBtn').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+
+            // Ürək yağışını başlat
+            setInterval(createHeart, 150);
+        }
+
+        // Ekran daxilində ürəklər yaradan funksiya
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
